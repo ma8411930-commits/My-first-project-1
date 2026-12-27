@@ -1,2 +1,16 @@
-# My-first-project-1
-: My first AI video generation project – creating animated cartoon videos with AI.
+# My First AI Video Generation Project 🎬
+
+Welcome to my AI Video Generator project!
+
+## Features
+- Free AI Video Generation
+- Image to Cartoon Animation
+- Text to Video Generation
+- AI Cartoon Video Creation
+- Animated Character Videos
+
+## Goal
+To create amazing animated cartoon videos using Artificial Intelligence.
+
+## Creator
+Irshad
