@@ -1,49 +1,59 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Video Generator</title>
+<title>Irshad AI Video Generator</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;
- background:#101426;color:white;
- font-family:Arial,sans-serif;
+margin:0;padding:20px;
+background:#101426;color:white;
+font-family:Arial,sans-serif;
 }
 .box{
- max-width:500px;margin:25px auto;
- padding:24px;background:#202d49;
- border-radius:18px;
+max-width:550px;margin:20px auto;
+padding:24px;
+background:#202d49;
+border-radius:18px;
 }
-h1{color:#55d6ff;text-align:center}
+h1{text-align:center;color:#55d6ff}
 p{text-align:center;color:#ddd}
-label{display:block;margin-top:20px;font-weight:bold}
+label{display:block;margin-top:18px;font-weight:bold}
 input,textarea,select,button{
- width:100%;padding:14px;margin-top:10px;
- border-radius:9px;font-size:16px;
+width:100%;padding:14px;
+margin-top:10px;border-radius:9px;
+font-size:16px;box-sizing:border-box;
+}
+input,textarea,select{
+background:white;color:#172033;
+border:1px solid #aaa;
 }
 textarea{min-height:110px}
 button{
- background:#147dff;color:white;
- border:0;font-weight:bold;
+background:#147dff;color:white;
+border:0;font-weight:bold;
+cursor:pointer;
 }
-button:active{opacity:.8}
-#preview{
- max-width:100%;max-height:220px;
- display:none;margin:15px auto;
- border-radius:10px;
+.preview{
+display:none;max-width:100%;
+max-height:300px;margin:15px auto;
+border-radius:10px;
 }
 #status{
- margin-top:20px;text-align:center;
- color:#55d6ff;
+margin-top:18px;padding:14px;
+background:#142039;border-radius:10px;
+text-align:center;line-height:1.5;
 }
+video{width:100%;margin-top:15px}
 </style>
 </head>
 <body>
 <div class="box">
+
 <h1>🎬 AI Video Generator</h1>
-<p>Create Cartoon Videos with AI</p>
+<p>Create Amazing Cartoon Videos with AI</p>
 
 <label>Choose Video Type</label>
 <select id="mode">
@@ -54,10 +64,11 @@ button:active{opacity:.8}
 
 <label>Upload Your Photo</label>
 <input type="file" id="photo" accept="image/*">
-<img id="preview" alt="Photo preview">
+<img id="preview" class="preview" alt="Photo preview">
 
 <label>Describe Your Video</label>
-<textarea id="prompt" placeholder="Write your video idea..."></textarea>
+<textarea id="prompt"
+placeholder="Write your video idea here..."></textarea>
 
 <label>Video Format</label>
 <select id="format">
@@ -73,36 +84,70 @@ button:active{opacity:.8}
 <option>30 Seconds</option>
 </select>
 
-<button onclick="generate()">Generate Video ✨</button>
+<button id="copy">Copy Video Prompt</button>
+<button id="generate">Prepare Video ✨</button>
 
 <div id="status">
 Your AI video workspace is ready!
 </div>
+
+<label>Preview Your Video</label>
+<input type="file" id="videoFile" accept="video/*">
+<video id="videoPreview" controls hidden></video>
+
 </div>
 
 <script>
 const photo=document.getElementById("photo");
-photo.addEventListener("change",function(){
- const file=this.files[0];
- if(file){
- document.getElementById("preview").src=
- URL.createObjectURL(file);
- document.getElementById("preview").style.display="block";
- }
+const preview=document.getElementById("preview");
+const status=document.getElementById("status");
+let photoURL=null;
+let videoURL=null;
+
+photo.addEventListener("change",()=>{
+const file=photo.files[0];
+if(!file)return;
+if(photoURL)URL.revokeObjectURL(photoURL);
+photoURL=URL.createObjectURL(file);
+preview.src=photoURL;
+preview.style.display="block";
+status.textContent="Photo preview ready!";
 });
 
-function generate(){
- const prompt=document.getElementById("prompt").value;
- const status=document.getElementById("status");
-
- if(!prompt.trim()){
- status.textContent="Please write your video idea first.";
- return;
- }
-
- status.textContent=
- "Your video request is ready. AI generation API is not connected yet.";
+document.getElementById("copy").onclick=async()=>{
+const prompt=document.getElementById("prompt").value.trim();
+if(!prompt){
+status.textContent="Please write your video idea first.";
+return;
 }
+try{
+await navigator.clipboard.writeText(prompt);
+status.textContent="Prompt copied successfully!";
+}catch(e){
+status.textContent="Please select and copy your prompt.";
+}
+};
+
+document.getElementById("generate").onclick=()=>{
+const prompt=document.getElementById("prompt").value.trim();
+if(!prompt){
+status.textContent="Please write your video idea first.";
+return;
+}
+status.textContent=
+"Your video request is prepared! Actual AI generation requires connecting an AI video service.";
+};
+
+document.getElementById("videoFile").addEventListener("change",()=>{
+const file=document.getElementById("videoFile").files[0];
+if(!file)return;
+if(videoURL)URL.revokeObjectURL(videoURL);
+videoURL=URL.createObjectURL(file);
+const video=document.getElementById("videoPreview");
+video.src=videoURL;
+video.hidden=false;
+status.textContent="Video preview loaded!";
+});
 </script>
 </body>
 </html>
